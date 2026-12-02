@@ -1,0 +1,58 @@
+@import "tailwindcss";
+@import "./tokens.css";
+@import "./fonts.css";
+
+@theme inline {
+  /* COLORS */
+  --color-base-white: rgb(var(--base-white));
+  --color-base-black: rgb(var(--base-black));
+  --color-base-text: var(--base-text);
+  --color-base-background: var(--base-background);
+
+  --color-gray-100: var(--gray-100);
+  --color-gray-200: var(--gray-200);
+  --color-gray-300: var(--gray-300);
+  --color-gray-400: var(--gray-400);
+  --color-gray-500: var(--gray-500);
+  --color-gray-600: var(--gray-600);
+  --color-gray-700: var(--gray-700);
+  --color-gray-800: var(--gray-800);
+  --color-gray-900: var(--gray-900);
+
+  --color-brand-100: var(--brand-100);
+  --color-brand-200: var(--brand-200);
+  --color-brand-300: var(--brand-300);
+  --color-brand-400: var(--brand-400);
+  --color-brand-500: var(--brand-500);
+  --color-brand-600: var(--brand-600);
+  --color-brand-700: var(--brand-700);
+  --color-brand-800: var(--brand-800);
+  --color-brand-900: var(--brand-900);
+
+  /* FONT */
+  --font-primary: "Poppins", sans-serif;
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    font-family: var(--font-primary);
+    background: var(--color-base-background);
+    color: var(--color-base-text);
+  }
+
+  p,
+  a {
+    font-family: inherit;
+    font-size: inherit;
+    font-weight: inherit;
+  }
+
+  a {
+    text-decoration: none;
+  }
+}

@@ -1,0 +1,239 @@
+/* FONTS
+----------------------------------------------------------------------------- */
+
+@font-face {
+  font-family: "Poppins";
+  src: url("/fonts/Poppins-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Poppins";
+  src: url("/fonts/Poppins-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Poppins";
+  src: url("/fonts/Poppins-SemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Poppins";
+  src: url("/fonts/Poppins-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Voyage";
+  src:
+    url("/fonts/Voyage-Bold.ttf") format("truetype"),
+    url("/fonts/Voyage-Bold.woff") format("woff"),
+    url("/fonts/Voyage-Bold.woff2") format("woff2");
+  font-style: normal;
+  font-display: block;
+}
+
+@font-face {
+  font-family: "Dahlia";
+  src:
+    url("/fonts/Dahlia-Medium.ttf") format("truetype"),
+    url("/fonts/Dahlia-Medium.woff") format("woff"),
+    url("/fonts/Dahlia-Medium.woff2") format("woff2");
+  font-style: normal;
+  font-display: block;
+}
+
+/* FONT FAMILIES
+----------------------------------------------------------------------------- */
+
+.voyage {
+  font-family: "Voyage", sans-serif;
+}
+
+.dahlia {
+  font-family: "Dahlia", sans-serif;
+}
+
+/* HEADLINES
+----------------------------------------------------------------------------- */
+
+@layer utilities {
+  .h1 {
+    font-size: 64px;
+    font-weight: 500;
+    line-height: 110%;
+    letter-spacing: -0.02em;
+  }
+
+  .h2 {
+    font-size: 42px;
+    font-weight: 600;
+    line-height: 120%;
+    letter-spacing: -0.01em;
+  }
+
+  .h3 {
+    font-size: 28px;
+    font-weight: 600;
+    line-height: 130%;
+    letter-spacing: 0;
+  }
+
+  /* SEMIBOLD */
+
+  .sb1 {
+    font-size: 24px;
+    font-weight: 600;
+    letter-spacing: 0;
+  }
+
+  .sb2 {
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: 0;
+  }
+
+  .sb3 {
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: 0;
+  }
+
+  .sb4 {
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: 0;
+  }
+
+  .sb5 {
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 0;
+  }
+
+  .sb6 {
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0;
+  }
+
+  .sb7 {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0;
+  }
+
+  /* MEDIUM */
+
+  .m1 {
+    font-size: 24px;
+    font-weight: 500;
+    letter-spacing: 0;
+  }
+
+  .m2 {
+    font-size: 22px;
+    font-weight: 500;
+    letter-spacing: 0;
+  }
+
+  .m3 {
+    font-size: 20px;
+    font-weight: 500;
+    letter-spacing: 0;
+  }
+
+  .m4 {
+    font-size: 18px;
+    font-weight: 500;
+    letter-spacing: 0;
+  }
+
+  .m5 {
+    font-size: 16px;
+    font-weight: 500;
+    letter-spacing: 0;
+  }
+
+  .m6 {
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0;
+  }
+
+  .m7 {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0;
+  }
+
+  /* REGULAR */
+
+  .r1 {
+    font-size: 24px;
+    font-weight: 400;
+    letter-spacing: 0;
+  }
+
+  .r2 {
+    font-size: 22px;
+    font-weight: 400;
+    letter-spacing: 0;
+  }
+
+  .r3 {
+    font-size: 20px;
+    font-weight: 400;
+    letter-spacing: 0;
+  }
+
+  .r4 {
+    font-size: 18px;
+    font-weight: 400;
+    letter-spacing: 0;
+  }
+
+  .r5 {
+    font-size: 16px;
+    font-weight: 400;
+    letter-spacing: 0;
+  }
+
+  .r6 {
+    font-size: 14px;
+    font-weight: 400;
+    letter-spacing: 0;
+  }
+
+  .r7 {
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 0;
+  }
+
+  /* FLUID TEXT */
+
+  .big-text {
+    font-size: clamp(1rem, 10vw, 5rem);
+    font-weight: 500;
+    line-height: 120%;
+    letter-spacing: 0;
+  }
+
+  .large-text {
+    font-size: clamp(1rem, 5vw, 3rem);
+    font-weight: 500;
+    line-height: 120%;
+    letter-spacing: 0;
+  }
+}
