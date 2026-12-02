@@ -8,6 +8,15 @@ export const themes = [
   },
   { name: "dark", label: "Dark", color: "#252525" },
   { name: "light", label: "Light", color: "#FFFFFF" },
-] as const;
+];
+
+export const shortcuts = [
+  {
+    id: "toggle-sidebar",
+    label: "Alternar barra lateral",
+    keys: ["Control", "b"],
+    display: "Ctrl + B",
+  },
+];
 
 export type ThemeName = (typeof themes)[number]["name"];

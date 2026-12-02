@@ -32,10 +32,10 @@ export default function Header({
     <header
       className="
         sticky top-16 z-30
-        flex h-16 flex-col gap-3 px-3
+        flex flex-row h-16 gap-3 px-3
         border-b border-gray-700
         bg-base-background
-        sm:flex-row sm:items-center sm:justify-between
+        items-center justify-between
       "
     >
       {breadcrumb?.length ? (
@@ -53,7 +53,7 @@ export default function Header({
               >
                 {index > 0 && (
                   <ChevronRight
-                    size={14}
+                    size={18}
                     className="shrink-0 text-gray-200"
                   />
                 )}
@@ -68,9 +68,8 @@ export default function Header({
                 ) : (
                   <span
                     aria-current={isLast ? "page" : undefined}
-                    className={`truncate text-sm ${
-                      isLast ? "text-text" : "text-gray-100"
-                    }`}
+                    className={`truncate text-sm ${isLast ? "text-text" : "text-gray-100"
+                      }`}
                   >
                     {item.label}
                   </span>
@@ -84,7 +83,7 @@ export default function Header({
       )}
 
       {actions.length > 0 && (
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-row items-center gap-2">
           {actions.map((action) => {
             const Icon = action.icon;
 
@@ -99,7 +98,7 @@ export default function Header({
                 onClick={action.onClick}
               >
                 {Icon && <Icon size={18} />}
-                {action.label}
+                <p className="hidden md:block">{action.label}</p>
               </Button>
             );
           })}

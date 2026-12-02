@@ -1,4 +1,3 @@
-
 /* File: src/components/layout/PieChart.tsx */
 
 import { useState } from "react";
@@ -62,9 +61,6 @@ export default function PieChart({
       path: describeArc(startAngle, endAngle, 48),
     };
   });
-
-  const activeSegment =
-    activeIndex !== null ? segments[activeIndex] : null;
 
   return (
     <div className="flex flex-col items-center gap-5">

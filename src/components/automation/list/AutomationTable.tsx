@@ -1,3 +1,4 @@
+
 // File: src/components/automation/list/AutomationTable.tsx
 
 import type { Automation } from "@/data/automations";
@@ -25,8 +26,8 @@ export default function AutomationTable({
     <div className="w-full overflow-hidden rounded-lg border border-gray-700">
       <div className="overflow-x-auto">
         <table className="w-full min-w-212.5 border-collapse text-left">
-          <thead className="bg-gray-800">
-            <tr className="border-b border-gray-700">
+          <thead>
+            <tr className="border-b border-gray-700 bg-gray-800">
               <th className="px-4 py-3 r7 font-medium text-gray-200">
                 Automação
               </th>
@@ -43,7 +44,10 @@ export default function AutomationTable({
                 Hora
               </th>
 
-              <th className="w-16 px-4 py-3 text-right r7 font-medium text-gray-200">
+              <th className="sticky right-0 z-20 w-28 min-w-28 bg-gray-800 px-4 py-3 r7 font-medium text-gray-200 text-right
+                after:absolute after:inset-y-0 after:left-0 after:w-px
+                after:bg-gray-700 after:content-['']"
+              >
                 Ações
               </th>
             </tr>

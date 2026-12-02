@@ -1,20 +1,15 @@
+
 // File: src/components/automation/edit/NodeEditor.tsx
 
-import { Trash2 } from "lucide-react";
+import { ChevronDown, Trash2 } from "lucide-react";
 
 import { Button } from "@/components/ui/Button";
+import Dropdown from "@/components/ui/Dropdown";
 import type { WorkflowStep } from "@/data/automations";
 
 import { stepTypeConfig } from "./WorkflowNode";
 
 // #region CONSTANTS
-const allowedFields = [
-  "pedido.valor",
-  "pedido.status",
-  "pedido.responsavel",
-  "pedido.filial",
-];
-
 const allowedActions = [
   {
     value: "request_approval",
@@ -28,6 +23,12 @@ const allowedActions = [
     value: "update_field",
     label: "Atualizar campo permitido",
   },
+];
+
+const operators = [
+  { value: "greater_than", label: "Maior que" },
+  { value: "less_than", label: "Menor que" },
+  { value: "equals", label: "Igual a" },
 ];
 // #endregion CONSTANTS
 
@@ -52,9 +53,7 @@ export default function NodeEditor({
   return (
     <section className="space-y-5 rounded-lg border border-gray-700 bg-base-background p-5">
       <header>
-        <h2 className="sb5 text-text">
-          Editar etapa
-        </h2>
+        <h2 className="sb5 text-text">Editar etapa</h2>
 
         <p className="r7 mt-1 text-gray-100">
           Configure os parâmetros da etapa selecionada.
@@ -74,9 +73,7 @@ export default function NodeEditor({
               {stepTypeConfig[step.type].label}
             </span>
 
-            <h3 className="sb5 mt-1 text-text">
-              {step.title}
-            </h3>
+            <h3 className="sb5 mt-1 text-text">{step.title}</h3>
           </div>
 
           {step.type === "trigger" && (
@@ -90,49 +87,51 @@ export default function NodeEditor({
           {step.type === "condition" && (
             <>
               <div className="space-y-2">
-                <label htmlFor="condition-field" className={labelClassName}>
-                  Campo
-                </label>
-
-                <select
-                  id="condition-field"
-                  value={step.field ?? ""}
-                  onChange={(event) =>
-                    onUpdate(step.id, {
-                      field: event.target.value,
-                    })
-                  }
-                  className={fieldClassName}
-                >
-                  <option value="">Selecione um campo</option>
-
-                  {allowedFields.map((field) => (
-                    <option key={field} value={field}>
-                      {field}
-                    </option>
-                  ))}
-                </select>
-              </div>
-
-              <div className="space-y-2">
                 <label htmlFor="condition-operator" className={labelClassName}>
                   Operador
                 </label>
 
-                <select
-                  id="condition-operator"
-                  value={step.operator ?? "greater_than"}
-                  onChange={(event) =>
-                    onUpdate(step.id, {
-                      operator: event.target.value,
-                    })
-                  }
-                  className={fieldClassName}
+                <Dropdown
+                  className="w-full"
+                  contentClassName="w-80 rounded-lg border border-gray-700 bg-gray-800 p-1"
+                  renderTrigger={({ isOpen, toggle, contentId }) => (
+                    <Button
+                      type="button"
+                      variant="outline"
+                      size="sm"
+                      onClick={toggle}
+                      aria-expanded={isOpen}
+                      aria-controls={contentId}
+                      className={`${fieldClassName} flex items-center justify-between`}
+                    >
+                      {operators.find(
+                        (item) =>
+                          item.value === (step.operator ?? "greater_than"),
+                      )?.label}
+                      <ChevronDown size={16} />
+                    </Button>
+                  )}
                 >
-                  <option value="greater_than">Maior que</option>
-                  <option value="less_than">Menor que</option>
-                  <option value="equals">Igual a</option>
-                </select>
+                  {({ close }) => (
+                    <div>
+                      {operators.map((operator) => (
+                        <button
+                          key={operator.value}
+                          type="button"
+                          onClick={() => {
+                            onUpdate(step.id, {
+                              operator: operator.value,
+                            });
+                            close();
+                          }}
+                          className="w-full rounded-md px-3 py-2 text-left text-sm text-gray-100 hover:bg-gray-700"
+                        >
+                          {operator.label}
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                </Dropdown>
               </div>
 
               <div className="space-y-2">
@@ -162,30 +161,50 @@ export default function NodeEditor({
                 Ação disponível
               </label>
 
-              <select
-                id="step-action"
-                value={step.action ?? ""}
-                onChange={(event) => {
-                  const action = allowedActions.find(
-                    (item) => item.value === event.target.value,
-                  );
-
-                  onUpdate(step.id, {
-                    action: event.target.value,
-                    title: action?.label ?? "Ação não configurada",
-                    description: action?.label ?? "",
-                  });
-                }}
-                className={fieldClassName}
+              <Dropdown
+                className="w-full"
+                contentClassName="w-80 rounded-lg border border-gray-700 bg-gray-800 p-1"
+                renderTrigger={({ isOpen, toggle, contentId }) => (
+                  <Button
+                    type="button"
+                    variant="outline"
+                    size="sm"
+                    onClick={toggle}
+                    aria-expanded={isOpen}
+                    aria-controls={contentId}
+                    className={`${fieldClassName} flex items-center justify-between`}
+                  >
+                    <span className="truncate">
+                      {allowedActions.find(
+                        (item) => item.value === step.action,
+                      )?.label ?? "Selecione uma ação"}
+                    </span>
+                    <ChevronDown size={16} className="shrink-0" />
+                  </Button>
+                )}
               >
-                <option value="">Selecione uma ação</option>
-
-                {allowedActions.map((action) => (
-                  <option key={action.value} value={action.value}>
-                    {action.label}
-                  </option>
-                ))}
-              </select>
+                {({ close }) => (
+                  <div>
+                    {allowedActions.map((action) => (
+                      <button
+                        key={action.value}
+                        type="button"
+                        onClick={() => {
+                          onUpdate(step.id, {
+                            action: action.value,
+                            title: action.label,
+                            description: action.label,
+                          });
+                          close();
+                        }}
+                        className="w-full rounded-md px-3 py-2 text-left text-sm text-gray-100 hover:bg-gray-700"
+                      >
+                        {action.label}
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </Dropdown>
             </div>
           )}
 
@@ -194,7 +213,7 @@ export default function NodeEditor({
               <Button
                 type="button"
                 size="sm"
-                variant="glass"
+                variant="secondary"
                 onClick={() => onRemove(step.id)}
                 className="text-red-400 hover:border-red-400/30 hover:bg-red-400/10 hover:text-red-300"
               >

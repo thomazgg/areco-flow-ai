@@ -8,14 +8,14 @@ import {
   type WorkflowStep,
 } from "@/data/automations";
 
-import AIPrompt from "@/components/automation/AIPrompt";
+import AIPrompt from "@/components/automation/create/AIPrompt";
 import GenerationFeedback, {
   type GenerationStatus,
-} from "@/components/automation/GenerationFeedback";
+} from "@/components/automation/create/GenerationFeedback";
 
 import AIGuide from "@/components/automation/create/AIGuide";
-import CreateAutomationHeader from "@/components/automation/create/CreateAutomationHeader";
 import PromptExamples from "@/components/automation/create/PromptExamples";
+import Header from "@/components/layout/Header";
 
 type ConditionOperator = "greater_than" | "less_than" | "equals";
 
@@ -250,104 +250,131 @@ export default function CreateAutomationPage() {
   // #region RENDER
 
   return (
-    <main className="mx-auto min-h-screen max-w-6xl px-5 py-8 sm:px-6 lg:px-10 lg:py-12">
-      <div className="space-y-8 lg:space-y-9">
-        <CreateAutomationHeader />
+    <>
+      <Header
+        breadcrumb={[
+          { label: "Automações", href: "/automations" },
+          { label: "Criar automação" },
+        ]}
+      />
 
-        <div className="grid items-start gap-7 lg:grid-cols-[minmax(0,1fr)_280px] xl:gap-9">
-          {/* MAIN CONTENT */}
-          <section className="min-w-0 space-y-5">
-            <AIPrompt
-              prompt={prompt}
-              onPromptChange={handlePromptChange}
-              onGenerate={generateAutomation}
-              isLoading={status === "loading"}
-            />
+      <main className="mx-auto h-screen max-w-6xl px-5 py-8 sm:px-6 lg:px-10 lg:py-12">
+        <div className="space-y-8 lg:space-y-9">
+          <div className="flex items-start gap-3.5">
+            <div className="min-w-0 space-y-2">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="m7 uppercase tracking-[0.14em] text-blue-300">
+                  AI Workflow Builder
+                </span>
 
-            <GenerationFeedback
-              status={status}
-              error={error}
-            />
-
-            <PromptExamples
-              onSelect={handlePromptChange}
-              disabled={status === "loading"}
-            />
-          </section>
-
-          {/* SIDEBAR */}
-          <aside className="space-y-4">
-            <AIGuide />
-
-            <section className="rounded-xl bg-gray-700 p-4 sm:p-5">
-              <div className="flex items-center justify-between gap-3">
-                <h3 className="sb7 text-text">
-                  Como funciona
-                </h3>
+                <span className="size-1 rounded-full bg-gray-500" />
 
                 <span className="r7 text-gray-100">
-                  3 etapas
+                  Novo fluxo
                 </span>
               </div>
 
-              <ol className="mt-5 space-y-5">
-                {[
-                  {
-                    number: "01",
-                    title: "Descreva",
-                    description:
-                      "Explique o processo que deseja automatizar.",
-                  },
-                  {
-                    number: "02",
-                    title: "Revise",
-                    description:
-                      "Confira as etapas sugeridas pela IA.",
-                  },
-                  {
-                    number: "03",
-                    title: "Confirme",
-                    description:
-                      "Valide e autorize a publicação.",
-                  },
-                ].map((step, index) => (
-                  <li key={step.number} className="flex gap-3">
-                    <span
-                      className={`flex size-7 shrink-0 items-center justify-center rounded-lg border ${index === 0
-                          ? "border-blue-400/20 bg-blue-400/10 text-blue-300"
-                          : "border-gray-700/60 bg-gray-800/50 text-gray-100"
-                        }`}
-                    >
-                      <span className="m7">
-                        {step.number}
-                      </span>
-                    </span>
+              <h1 className="h3 text-text">
+                Criar automação
+              </h1>
+            </div>
+          </div>
 
-                    <div className="min-w-0 space-y-1">
-                      <h4 className="m7 text-text">
-                        {step.title}
-                      </h4>
+          <div className="grid items-start gap-7 lg:grid-cols-[minmax(0,1fr)_280px] xl:gap-9">
+            {/* MAIN CONTENT */}
+            <section className="min-w-0 space-y-5">
+              <AIPrompt
+                prompt={prompt}
+                onPromptChange={handlePromptChange}
+                onGenerate={generateAutomation}
+                isLoading={status === "loading"}
+              />
 
-                      <p className="r7 leading-relaxed text-gray-100">
-                        {step.description}
-                      </p>
-                    </div>
-                  </li>
-                ))}
-              </ol>
+              <div className="flex items-center gap-2.5 rounded-lg border border-brand-400/15 bg-brand-400/4 p-3.5">
+                <span className="size-1.5 shrink-0 rounded-full bg-brand-400" />
+
+                <p className="r7 leading-relaxed text-text">
+                  A IA propõe o fluxo. Você mantém o controle sobre a revisão e a publicação.
+                </p>
+              </div>
+
+              <GenerationFeedback
+                status={status}
+                error={error}
+              />
+
+              <PromptExamples
+                onSelect={handlePromptChange}
+                disabled={status === "loading"}
+              />
             </section>
 
-            <div className="flex items-start gap-2.5 rounded-lg border border-brand-400/15 bg-brand-400/4 p-3.5">
-              <span className="mt-0.5 size-1.5 shrink-0 rounded-full bg-brand-400" />
+            {/* SIDEBAR */}
+            <aside className="space-y-4">
+              <AIGuide />
 
-              <p className="r7 leading-relaxed text-text">
-                A IA propõe o fluxo. Você mantém o controle sobre a revisão e a publicação.
-              </p>
-            </div>
-          </aside>
+              <section className="rounded-xl bg-gray-700 p-4 sm:p-5">
+                <div className="flex items-center justify-between gap-3">
+                  <h3 className="sb7 text-text">
+                    Como funciona?
+                  </h3>
+
+                  <span className="r7 text-gray-100">
+                    3 etapas
+                  </span>
+                </div>
+
+                <ol className="mt-5 space-y-5">
+                  {[
+                    {
+                      number: "01",
+                      title: "Descreva",
+                      description:
+                        "Explique o processo que deseja automatizar.",
+                    },
+                    {
+                      number: "02",
+                      title: "Revise",
+                      description:
+                        "Confira as etapas sugeridas pela IA.",
+                    },
+                    {
+                      number: "03",
+                      title: "Confirme",
+                      description:
+                        "Valide e autorize a publicação.",
+                    },
+                  ].map((step, index) => (
+                    <li key={step.number} className="flex gap-3">
+                      <span
+                        className={`flex size-7 shrink-0 items-center justify-center rounded-lg border ${index === 0
+                          ? "border-blue-400/20 bg-blue-400/10 text-blue-300"
+                          : "border-gray-700/60 bg-gray-800/50 text-gray-100"
+                          }`}
+                      >
+                        <span className="m7">
+                          {step.number}
+                        </span>
+                      </span>
+
+                      <div className="min-w-0 space-y-1">
+                        <h4 className="m7 text-text">
+                          {step.title}
+                        </h4>
+
+                        <p className="r7 leading-relaxed text-gray-100">
+                          {step.description}
+                        </p>
+                      </div>
+                    </li>
+                  ))}
+                </ol>
+              </section>
+            </aside>
+          </div>
         </div>
-      </div>
-    </main>
+      </main>
+    </>
   );
 
   // #endregion RENDER

@@ -7,6 +7,7 @@ import {
   CheckCircle2,
   CircleAlert,
   Play,
+  RotateCcw,
   Save,
 } from "lucide-react";
 
@@ -402,21 +403,22 @@ export default function EditAutomationPage() {
     },
     ...(automation.status === "active"
       ? [
-          {
-            label: "Reverter publicação",
-            variant: "secondary" as const,
-            onClick: revertPublication,
-          },
-        ]
+        {
+          label: "Reverter publicação",
+          icon: RotateCcw,
+          variant: "secondary" as const,
+          onClick: revertPublication,
+        },
+      ]
       : [
-          {
-            label: "Publicar automação",
-            icon: Play,
-            variant: "primary" as const,
-            disabled: !canPublish,
-            onClick: publishAutomation,
-          },
-        ]),
+        {
+          label: "Publicar automação",
+          icon: Play,
+          variant: "primary" as const,
+          disabled: !canPublish,
+          onClick: publishAutomation,
+        },
+      ]),
   ];
 
   return (

@@ -89,7 +89,7 @@ export default function WorkflowCanvas({
         <Button
           type="button"
           size="sm"
-          variant="glass"
+          variant="secondary"
           onClick={onAddCondition}
         >
           <GitBranch size={15} />
@@ -99,7 +99,7 @@ export default function WorkflowCanvas({
         <Button
           type="button"
           size="sm"
-          variant="glass"
+          variant="secondary"
           onClick={onAddAction}
         >
           <Plus size={15} />

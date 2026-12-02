@@ -1,13 +1,27 @@
 // File: src/app/router.tsx
 
+import { lazy, Suspense } from "react";
 import { createBrowserRouter, Navigate } from "react-router-dom";
 
 import AppLayout from "@/app/AppLayout";
 
-import AutomationsPage from "@/pages/AutomationsPage";
-import CreateAutomationPage from "@/pages/CreateAutomationPage";
-import DashboardPage from "@/pages/DashboardPage";
-import EditAutomationPage from "@/pages/EditAutomationPage";
+const AutomationsPage = lazy(() => import("@/pages/AutomationsPage"));
+const CreateAutomationPage = lazy(() => import("@/pages/CreateAutomationPage"));
+const DashboardPage = lazy(() => import("@/pages/DashboardPage"));
+const EditAutomationPage = lazy(() => import("@/pages/EditAutomationPage"));
+const NotFoundPage = lazy(() => import("@/pages/NotFoundPage"));
+
+function PageFallback() {
+  return (
+    <div className="flex min-h-[50vh] items-center justify-center">
+      <span className="text-sm text-gray-100">Carregando...</span>
+    </div>
+  );
+}
+
+function withSuspense(element: React.ReactNode) {
+  return <Suspense fallback={<PageFallback />}>{element}</Suspense>;
+}
 
 export const router = createBrowserRouter([
   {
@@ -19,20 +33,24 @@ export const router = createBrowserRouter([
     children: [
       {
         path: "/dashboard",
-        element: <DashboardPage />,
+        element: withSuspense(<DashboardPage />),
       },
       {
         path: "/automations",
-        element: <AutomationsPage />,
+        element: withSuspense(<AutomationsPage />),
       },
       {
         path: "/automations/new",
-        element: <CreateAutomationPage />,
+        element: withSuspense(<CreateAutomationPage />),
       },
       {
         path: "/automations/:id",
-        element: <EditAutomationPage />,
+        element: withSuspense(<EditAutomationPage />),
       },
     ],
+  },
+  {
+    path: "*",
+    element: withSuspense(<NotFoundPage />),
   },
 ]);

@@ -33,37 +33,6 @@
   font-display: swap;
 }
 
-@font-face {
-  font-family: "Voyage";
-  src:
-    url("/fonts/Voyage-Bold.ttf") format("truetype"),
-    url("/fonts/Voyage-Bold.woff") format("woff"),
-    url("/fonts/Voyage-Bold.woff2") format("woff2");
-  font-style: normal;
-  font-display: block;
-}
-
-@font-face {
-  font-family: "Dahlia";
-  src:
-    url("/fonts/Dahlia-Medium.ttf") format("truetype"),
-    url("/fonts/Dahlia-Medium.woff") format("woff"),
-    url("/fonts/Dahlia-Medium.woff2") format("woff2");
-  font-style: normal;
-  font-display: block;
-}
-
-/* FONT FAMILIES
------------------------------------------------------------------------------ */
-
-.voyage {
-  font-family: "Voyage", sans-serif;
-}
-
-.dahlia {
-  font-family: "Dahlia", sans-serif;
-}
-
 /* HEADLINES
 ----------------------------------------------------------------------------- */
 
@@ -218,22 +187,6 @@
   .r7 {
     font-size: 12px;
     font-weight: 400;
-    letter-spacing: 0;
-  }
-
-  /* FLUID TEXT */
-
-  .big-text {
-    font-size: clamp(1rem, 10vw, 5rem);
-    font-weight: 500;
-    line-height: 120%;
-    letter-spacing: 0;
-  }
-
-  .large-text {
-    font-size: clamp(1rem, 5vw, 3rem);
-    font-weight: 500;
-    line-height: 120%;
     letter-spacing: 0;
   }
 }

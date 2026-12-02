@@ -239,7 +239,7 @@ export default function DashboardPage() {
 
                       <Button
                         type="button"
-                        variant="glass"
+                        variant="secondary"
                         size="sm"
                         className="shrink-0"
                         onClick={() =>
@@ -267,13 +267,13 @@ export default function DashboardPage() {
 
                 <Button
                   type="button"
-                  variant="glass"
+                  variant="secondary"
                   size="sm"
                   className="mt-4"
                   onClick={() => navigate("/automations/new")}
                 >
-                  <Plus size={14} />
-                  Criar automação
+                  <Plus size={18} />
+                  <p className="hidden md:block">Criar automação</p>
                 </Button>
               </div>
             )}
@@ -281,7 +281,7 @@ export default function DashboardPage() {
             {recentAutomations.length > 0 && (
               <Button
                 type="button"
-                variant="glass"
+                variant="secondary"
                 size="sm"
                 onClick={() => navigate("/automations")}
               >

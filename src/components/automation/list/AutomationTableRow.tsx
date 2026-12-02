@@ -59,7 +59,7 @@ export default function AutomationTableRow({
   const status = statusConfig[automation.status];
 
   return (
-    <tr className="group border-b border-gray-700 transition-colors hover:bg-gray-700/60">
+    <tr className="group border-b border-gray-700 transition-colors hover:bg-gray-800">
       {/* AUTOMATION */}
       <td className="min-w-52 px-4 py-4">
         <span className="sb6 text-text">{automation.name}</span>
@@ -91,8 +91,11 @@ export default function AutomationTableRow({
       </td>
 
       {/* ACTIONS */}
-      <td className="px-4 py-3 text-right">
-        <div className="inline-flex items-center gap-1">
+      <td className="sticky right-0 z-10 w-28 min-w-28 bg-gray-900 px-4 py-3
+        after:absolute after:inset-y-0 after:left-0 after:w-px
+        after:bg-gray-700 after:content-['']"
+      >
+        <div className="flex items-center justify-end gap-1">
           {/* VIEW DETAILS */}
           <Button
             type="button"
