@@ -10,6 +10,7 @@ export default function MenuTopbar() {
   return (
     <header
       className="
+        sticky top-0 z-50
         flex h-16 w-full shrink-0 px-3
         items-center justify-between
         border-b border-gray-700 bg-base-background

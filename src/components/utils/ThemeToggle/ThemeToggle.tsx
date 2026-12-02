@@ -4,9 +4,9 @@ import { Button } from "@/components/ui/Button";
 import Dropdown from "@/components/ui/Dropdown";
 import { themes } from "@/data/settings";
 import {
-  applyTheme,
-  getThemePreference,
-  setThemePreference,
+    applyTheme,
+    getThemePreference,
+    setThemePreference,
 } from "@/lib/theme";
 import { Check, Monitor, Moon, Palette, Sun } from "lucide-react";
 import React, { useEffect, useSyncExternalStore } from "react";
@@ -55,9 +55,9 @@ const ThemeToggle = () => {
 
   // THEME ICONS
   const icons: Record<string, React.ReactNode> = {
-    system: <Monitor size={16} />,
-    dark: <Moon size={16} />,
-    light: <Sun size={16} />,
+    system: <Monitor size={18} />,
+    dark: <Moon size={18} />,
+    light: <Sun size={18} />,
   };
 
   return (
@@ -108,7 +108,7 @@ const ThemeToggle = () => {
                 {theme.label}
               </span>
 
-              {selectedTheme === theme.name && <Check size={16} />}
+              {selectedTheme === theme.name && <Check size={18} />}
             </button>
           ))}
         </div>

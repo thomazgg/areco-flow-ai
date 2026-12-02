@@ -96,9 +96,6 @@ export default function EditAutomationPage() {
     (step) => step.id === selectedStepId,
   );
 
-  const hasTrigger =
-    automation?.steps.some((step) => step.type === "trigger") ?? false;
-
   const errors: string[] = [];
 
   if (automation) {
@@ -208,30 +205,6 @@ export default function EditAutomationPage() {
     });
 
     setSelectedStepId(nextSelected?.id ?? null);
-    setFeedback("");
-  }
-
-  function addTrigger() {
-    if (!automation || hasTrigger) return;
-
-    const newStep: WorkflowStep = {
-      id: crypto.randomUUID(),
-      type: "trigger",
-      title: "Novo pedido criado",
-      description: "Inicia quando um novo pedido é registrado.",
-      source: "user",
-    };
-
-    setAutomation((current) => {
-      if (!current) return current;
-
-      return {
-        ...current,
-        steps: [newStep, ...current.steps],
-      };
-    });
-
-    setSelectedStepId(newStep.id);
     setFeedback("");
   }
 
@@ -417,7 +390,7 @@ export default function EditAutomationPage() {
           to="/dashboard"
           className="mt-5 inline-flex items-center gap-2 r6 font-medium text-brand-700 hover:text-brand-800"
         >
-          <ArrowLeft size={16} />
+          <ArrowLeft size={18} />
           Voltar ao dashboard
         </Link>
       </main>
@@ -440,7 +413,7 @@ export default function EditAutomationPage() {
             to="/dashboard"
             className="mb-5 inline-flex items-center gap-2 r6 text-gray-500 transition-colors hover:text-base-text"
           >
-            <ArrowLeft size={16} />
+            <ArrowLeft size={18} />
             Voltar ao dashboard
           </Link>
 
@@ -469,7 +442,7 @@ export default function EditAutomationPage() {
             variant="outline"
             onClick={saveDraft}
           >
-            <Save size={16} />
+            <Save size={18} />
             Salvar alterações
           </Button>
 
@@ -490,7 +463,7 @@ export default function EditAutomationPage() {
               disabled={!canPublish}
               onClick={publishAutomation}
             >
-              <Play size={16} />
+              <Play size={18} />
               Publicar automação
             </Button>
           )}

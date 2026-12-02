@@ -14,7 +14,7 @@ export default function AuditLog({ automation }: AuditLogProps) {
   return (
     <section className="space-y-5 border border-gray-200 bg-base-background p-5">
       <header className="flex items-center gap-2">
-        <Clock3 size={19} className="text-gray-500" />
+        <Clock3 size={18} className="text-gray-500" />
 
         <h2 className="sb5 text-base-text">
           Histórico de auditoria

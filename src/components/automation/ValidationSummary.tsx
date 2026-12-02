@@ -1,9 +1,9 @@
 // File: src/components/automation/ValidationSummary.tsx
 
 import {
-  AlertTriangle,
-  CheckCircle2,
-  ShieldCheck,
+    AlertTriangle,
+    CheckCircle2,
+    ShieldCheck,
 } from "lucide-react";
 
 import type { UserRole } from "@/data/automations";
@@ -47,7 +47,7 @@ export default function ValidationSummary({
               className="flex items-start gap-2 text-red-600"
             >
               <AlertTriangle
-                size={17}
+                size={18}
                 className="mt-0.5 shrink-0"
               />
 
@@ -88,7 +88,7 @@ export default function ValidationSummary({
 
         {role === "analyst" && (
           <div className="flex items-start gap-2 bg-amber-50 p-3 text-amber-700">
-            <AlertTriangle size={16} className="mt-0.5 shrink-0" />
+            <AlertTriangle size={18} className="mt-0.5 shrink-0" />
 
             <p className="r7">
               A publicação está bloqueada porque o usuário atual é um analista.

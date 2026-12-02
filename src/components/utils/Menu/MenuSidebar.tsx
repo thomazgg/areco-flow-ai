@@ -1,7 +1,7 @@
 
 import {
   LayoutDashboard,
-  Plus,
+  Workflow,
 } from "lucide-react";
 import { motion, type Variants } from "motion/react";
 import { NavLink } from "react-router-dom";
@@ -13,9 +13,9 @@ const navigationItems = [
     icon: LayoutDashboard,
   },
   {
-    label: "Criar automação",
-    path: "/automations/new",
-    icon: Plus,
+    label: "Automações",
+    path: "/automations",
+    icon: Workflow,
   },
 ];
 
@@ -38,27 +38,30 @@ const itemVariants: Variants = {
 
 export default function MenuSidebar() {
   return (
-    <aside className="
-      hidden min-h-screen w-75 shrink-0
-      flex-col border-r border-gray-700
-      bg-base-background
-      lg:flex
-    ">
+    <aside
+      className="
+        sticky top-16
+        hidden h-[calc(100vh-4rem)] w-75 shrink-0
+        flex-col overflow-y-auto
+        border-r border-gray-700
+        bg-base-background
+        lg:flex
+      "
+    >
       <nav className="flex-1 space-y-1">
         <motion.p
           variants={itemVariants}
           initial="hidden"
           animate="visible"
           className="
-            flex h-16 p-3 items-center
-            border-b border-gray-700
-            sb7 uppercase tracking-wider text-gray-100
+            flex h-16 items-center border-b border-gray-700
+            p-3 sb7 uppercase tracking-wider text-gray-100
           "
         >
           Workspace
         </motion.p>
 
-        <div className="p-3">
+        <div className="flex flex-col gap-1 p-3">
           {navigationItems.map((item) => {
             const Icon = item.icon;
 

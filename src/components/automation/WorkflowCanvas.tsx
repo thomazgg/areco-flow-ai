@@ -87,7 +87,7 @@ export default function WorkflowCanvas({
           variant="outline"
           onClick={onAddCondition}
         >
-          <GitBranch size={16} />
+          <GitBranch size={18} />
           Adicionar condição
         </Button>
 
@@ -97,7 +97,7 @@ export default function WorkflowCanvas({
           variant="outline"
           onClick={onAddAction}
         >
-          <Plus size={16} />
+          <Plus size={18} />
           Adicionar ação
         </Button>
       </div>

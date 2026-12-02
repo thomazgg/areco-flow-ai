@@ -1,160 +1,127 @@
+
 /* File: src/pages/DashboardPage.tsx */
 
 import {
+  ArrowRight,
   CirclePause,
   CirclePlay,
   Clock3,
-  Grid2X2,
-  List,
   Plus,
-  Trash2,
-  Workflow
+  Workflow,
 } from "lucide-react";
-import type { MouseEvent } from "react";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
+import Header from "@/components/layout/Header";
 import { Button } from "@/components/ui/Button";
 
-import AutomationCard from "@/components/layout/AutomationCard";
-import Header from "@/components/layout/Header";
-import Modal from "@/components/ui/Modal";
 import {
-  deleteAutomation,
+  formatDate,
+  formatDateTime,
   getAutomations,
   type Automation,
-  type AutomationStatus
+  type AutomationStatus,
 } from "@/data/automations";
 
-type FilterType = "all" | AutomationStatus;
-type ViewType = "grid" | "list";
+// #region CONFIGURATION
 
 const statusConfig: Record<
   AutomationStatus,
   {
     label: string;
+    color: string;
+    bar: string;
     icon: typeof CirclePlay;
-    className: string;
   }
 > = {
   active: {
     label: "Ativa",
+    color: "text-emerald-400",
+    bar: "bg-emerald-400",
     icon: CirclePlay,
-    className: "bg-emerald-500/10 text-emerald-400",
   },
   paused: {
     label: "Pausada",
+    color: "text-amber-400",
+    bar: "bg-amber-400",
     icon: CirclePause,
-    className: "bg-amber-500/10 text-amber-400",
   },
   draft: {
     label: "Rascunho",
+    color: "text-gray-200",
+    bar: "bg-gray-400",
     icon: Clock3,
-    className: "bg-gray-600/50 text-gray-200",
   },
 };
+
+// #endregion
 
 export default function DashboardPage() {
   const navigate = useNavigate();
 
   const [automations, setAutomations] = useState<Automation[]>([]);
-  const [selectedAutomation, setSelectedAutomation] =
-    useState<Automation | null>(null);
-  const [showDeleteModal, setShowDeleteModal] = useState(false);
-  const [activeFilter, setActiveFilter] = useState<FilterType>("all");
-  const [view, setView] = useState<ViewType>("grid");
+
+  // #region DATA
 
   useEffect(() => {
     setAutomations(getAutomations());
   }, []);
 
-  const activeCount = automations.filter(
-    (item) => item.status === "active",
-  ).length;
+  const stats = useMemo(() => {
+    const active = automations.filter(
+      (item) => item.status === "active",
+    ).length;
 
-  const pausedCount = automations.filter(
-    (item) => item.status === "paused",
-  ).length;
+    const paused = automations.filter(
+      (item) => item.status === "paused",
+    ).length;
 
-  const draftCount = automations.filter(
-    (item) => item.status === "draft",
-  ).length;
+    const draft = automations.filter(
+      (item) => item.status === "draft",
+    ).length;
 
-  const filteredAutomations =
-    activeFilter === "all"
-      ? automations
-      : automations.filter((item) => item.status === activeFilter);
+    return {
+      total: automations.length,
+      active,
+      paused,
+      draft,
+    };
+  }, [automations]);
 
-  const filters: {
-    label: string;
-    value: FilterType;
-    count: number;
-  }[] = [
-      { label: "Todas", value: "all", count: automations.length },
-      { label: "Ativas", value: "active", count: activeCount },
-      { label: "Pausadas", value: "paused", count: pausedCount },
-      { label: "Rascunhos", value: "draft", count: draftCount },
-    ];
+  const recentAutomations = useMemo(
+    () =>
+      [...automations]
+        .sort(
+          (a, b) =>
+            new Date(b.createdAt).getTime() -
+            new Date(a.createdAt).getTime(),
+        )
+        .slice(0, 3),
+    [automations],
+  );
 
-  const metrics = [
-    {
-      label: "Ativas",
-      value: activeCount,
-      icon: CirclePlay,
-      iconClass: "text-emerald-400",
-    },
-    {
-      label: "Pausadas",
-      value: pausedCount,
-      icon: CirclePause,
-      iconClass: "text-amber-400",
-    },
-    {
-      label: "Rascunhos",
-      value: draftCount,
-      icon: Clock3,
-      iconClass: "text-gray-200",
-    },
+  const lastUpdated = useMemo(
+    () =>
+      [...automations].sort(
+        (a, b) =>
+          new Date(b.updatedAt).getTime() -
+          new Date(a.updatedAt).getTime(),
+      )[0],
+    [automations],
+  );
+
+  const statusData = [
+    { status: "active" as const, count: stats.active },
+    { status: "paused" as const, count: stats.paused },
+    { status: "draft" as const, count: stats.draft },
   ];
 
-  const openDeleteModal = (
-    event: MouseEvent<HTMLButtonElement>,
-    automation: Automation,
-  ) => {
-    event.preventDefault();
-    event.stopPropagation();
+  // #endregion
 
-    setSelectedAutomation(automation);
-    setShowDeleteModal(true);
-  };
-
-  const closeDeleteModal = () => {
-    setShowDeleteModal(false);
-    setSelectedAutomation(null);
-  };
-
-  const handleDelete = () => {
-    if (!selectedAutomation) return;
-
-    setAutomations(deleteAutomation(selectedAutomation.id));
-    closeDeleteModal();
-  };
-
-  const renderAutomation = (automation: Automation) => (
-    <AutomationCard
-      key={automation.id}
-      automation={automation}
-      view={view}
-      onDelete={(automation) => {
-        setSelectedAutomation(automation);
-        setShowDeleteModal(true);
-      }}
-    />
-  );
+  // #region RENDER
 
   return (
     <div className="w-full">
-      {/* HEADER */}
       <Header
         title="Dashboard"
         actions={[
@@ -167,222 +134,262 @@ export default function DashboardPage() {
         ]}
       />
 
-      {/* METRICS */}
-      <section className="grid grid-cols-1 gap-2 sm:grid-cols-3 p-4">
-        {metrics.map((metric) => {
-          const Icon = metric.icon;
-
-          return (
-            <article
-              key={metric.label}
-              className="flex items-center gap-3 rounded-lg border border-gray-700 p-3"
-            >
-              <div className={`flex size-10 items-center justify-center rounded-lg bg-gray-700 ${metric.iconClass}`}>
-                <Icon size={20} />
-              </div>
-
-              <div className="flex items-baseline gap-2">
-                <span className="sb3 tabular-nums text-text">
-                  {metric.value}
-                </span>
-
-                <span className="r6 text-gray-100">
-                  {metric.label}
-                </span>
-              </div>
-            </article>
-          );
-        })}
-      </section>
-
-      {/* AUTOMATIONS */}
-      <section className="space-y-4 p-4">
-        <div>
-          <h2 className="sb1 text-text">
-            Suas automações
-          </h2>
-
-          <p className="r6 mt-1 text-gray-100">
-            Gerencie e acompanhe seus fluxos de trabalho.
-          </p>
-        </div>
-
-        {/* FILTERS AND VIEW */}
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex flex-wrap items-center gap-1.5">
-            {filters.map((filter) => {
-              const isActive = activeFilter === filter.value;
-
-              return (
-                <Button
-                  key={filter.value}
-                  type="button"
-                  variant="outline"
-                  size="sm"
-                  aria-pressed={isActive}
-                  onClick={() => setActiveFilter(filter.value)}
-                  className={`
-                    ${isActive
-                      ? "bg-brand-800 text-white hover:bg-brand-700"
-                      : "bg-transparent text-text hover:bg-gray-600"
-                    }
-                  `}
-                >
-                  <span className="r7">
-                    {filter.label}
-                  </span>
-
-                  <span
-                    className={`r7 tabular-nums ${isActive ? "text-white/70" : "text-gray-200"
-                      }`}
-                  >
-                    {filter.count}
-                  </span>
-                </Button>
-              );
-            })}
-          </div>
-
-          <div className="flex items-center justify-between gap-1 sm:justify-end">
-            <span className="r7 text-gray-200">
-              {filteredAutomations.length} resultados
-            </span>
-
-            <Button
-              type="button"
-              variant="outline"
-              size="sm"
-              aria-label="Visualização em lista"
-              aria-pressed={view === "list"}
-              title="Visualização em lista"
-              className={`
-                ${view === "list"
-                  ? "bg-gray-500 text-text"
-                  : "text-gray-200"
-                }`}
-              onClick={() => setView("list")}
-            >
-              <List size={16} />
-            </Button>
-
-            <Button
-              type="button"
-              variant="outline"
-              size="sm"
-              aria-label="Visualização em grade"
-              aria-pressed={view === "grid"}
-              title="Visualização em grade"
-              className={`
-                ${view === "grid"
-                  ? "bg-gray-500 text-text"
-                  : "text-gray-200"
-                }`}
-              onClick={() => setView("grid")}
-            >
-              <Grid2X2 size={15} />
-            </Button>
-          </div>
-        </div>
-
-        {/* AUTOMATION RESULTS */}
-        {automations.length === 0 ? (
-          <div className="flex flex-col items-center rounded-xl bg-gray-700 px-5 py-12 text-center">
-            <div className="mb-4 flex size-10 items-center justify-center rounded-lg bg-gray-600 text-text">
-              <Workflow size={20} />
+      <div className="space-y-3 p-3">
+        {/* OVERVIEW */}
+        <section className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+          <article className="rounded-lg border border-gray-700 p-4">
+            <div className="flex items-center justify-between">
+              <span className="r6 text-gray-100">
+                Total de automações
+              </span>
+              <Workflow size={18} className="text-gray-200" />
             </div>
 
-            <h3 className="sb2 text-text">
-              Nenhuma automação criada
-            </h3>
-
-            <p className="r6 mt-2 max-w-lg text-gray-100">
-              Comece descrevendo uma tarefa que gostaria de automatizar.
+            <p className="sb3 mt-3 tabular-nums text-text">
+              {stats.total}
             </p>
 
-            <Button
-              type="button"
-              variant="primary"
-              size="sm"
-              className="mt-5"
-              onClick={() => navigate("/automations/new")}
-            >
-              <Plus size={14} />
-              Criar primeira automação
-            </Button>
-          </div>
-        ) : filteredAutomations.length === 0 ? (
-          <div className="rounded-xl bg-gray-700 px-5 py-10 text-center">
-            <p className="sb6 text-text">
-              Nenhuma automação nesta categoria
+            <p className="r7 mt-1 text-gray-200">
+              Fluxos cadastrados
+            </p>
+          </article>
+
+          <article className="rounded-lg border border-gray-700 p-4">
+            <div className="flex items-center justify-between">
+              <span className="r6 text-gray-100">
+                Automações ativas
+              </span>
+              <CirclePlay size={18} className="text-emerald-400" />
+            </div>
+
+            <p className="sb3 mt-3 tabular-nums text-text">
+              {stats.active}
             </p>
 
-            <p className="r7 mt-1 text-gray-100">
-              Selecione outro filtro para visualizar suas automações.
+            <p className="r7 mt-1 text-gray-200">
+              Fluxos habilitados
             </p>
-          </div>
-        ) : (
-          <div
-            className={
-              view === "grid"
-                ? "grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3"
-                : "flex flex-col gap-2"
-            }
-          >
-            {filteredAutomations.map(renderAutomation)}
-          </div>
-        )}
-      </section>
+          </article>
 
-      {/* DELETE MODAL */}
-      <Modal
-        open={showDeleteModal && !!selectedAutomation}
-        onClose={closeDeleteModal}
-        title="Excluir automação?"
-        icon={Trash2}
-        alertDialog
-        description={
-          <>
-            Tem certeza de que deseja excluir{" "}
-            <strong className="text-text">
-              {selectedAutomation?.name}
-            </strong>
-            ? Essa ação não poderá ser desfeita.
-          </>
-        }
-        footer={
-          <div className="
-              flex flex-col-reverse gap-2
-              sm:flex-row sm:justify-end
-            ">
-            <Button
-              type="button"
-              variant="ghost"
-              size="sm"
-              className="w-full cursor-pointer sm:w-auto"
-              onClick={closeDeleteModal}
-            >
-              Cancelar
-            </Button>
+          <article className="rounded-lg border border-gray-700 p-4">
+            <div className="flex items-center justify-between">
+              <span className="r6 text-gray-100">
+                Última atualização
+              </span>
+              <Clock3 size={18} className="text-gray-200" />
+            </div>
 
-            <Button
-              type="button"
-              variant="primary"
-              size="sm"
-              className="
-                w-full cursor-pointer
-                bg-red-600 text-white
-                hover:bg-red-700
-                focus-visible:ring-red-500
-                sm:w-auto
-              "
-              onClick={handleDelete}
-            >
-              <Trash2 size={14} />
-              Excluir automação
-            </Button>
-          </div>
-        }
-      />
+            <p className="sb5 mt-3 text-text">
+              {lastUpdated
+                ? formatDateTime(lastUpdated.updatedAt)
+                : "—"}
+            </p>
+
+            <p className="r7 mt-1 truncate text-gray-200">
+              {lastUpdated?.name ?? "Nenhuma atividade registrada"}
+            </p>
+          </article>
+        </section>
+
+        {/* MAIN CONTENT */}
+        <div className="grid grid-cols-1 gap-3 lg:grid-cols-3">
+          {/* RECENT AUTOMATIONS */}
+          <section className="space-y-4 rounded-lg border border-gray-700 p-4 lg:col-span-2">
+            <div className="flex items-start justify-between gap-3">
+              <div>
+                <h2 className="sb1 text-text">
+                  Atividade recente
+                </h2>
+
+                <p className="r6 mt-1 text-gray-100">
+                  Últimas automações criadas.
+                </p>
+              </div>
+
+              <span className="r7 whitespace-nowrap text-gray-200">
+                {recentAutomations.length} de {stats.total}
+              </span>
+            </div>
+
+            {recentAutomations.length > 0 ? (
+              <div className="divide-y divide-gray-700">
+                {recentAutomations.map((automation) => {
+                  const status = statusConfig[automation.status];
+                  const StatusIcon = status.icon;
+
+                  return (
+                    <div
+                      key={automation.id}
+                      className="flex items-center justify-between gap-3 py-4"
+                    >
+                      <div className="flex min-w-0 items-start gap-3">
+                        <div className="mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-lg bg-gray-700">
+                          <Workflow size={17} className="text-gray-200" />
+                        </div>
+
+                        <div className="min-w-0">
+                          <p className="sb6 truncate text-text">
+                            {automation.name}
+                          </p>
+
+                          <p className="r7 mt-1 line-clamp-1 text-gray-100">
+                            {automation.description}
+                          </p>
+
+                          <div className="mt-2 flex flex-wrap items-center gap-3">
+                            <span className="r7 text-gray-200">
+                              Criada em {formatDate(automation.createdAt)}
+                            </span>
+
+                            <span className={`r7 flex items-center gap-1.5 ${status.color}`}>
+                              <StatusIcon size={12} />
+                              {status.label}
+                            </span>
+                          </div>
+                        </div>
+                      </div>
+
+                      <Button
+                        type="button"
+                        variant="secondary"
+                        size="sm"
+                        className="shrink-0"
+                        onClick={() =>
+                          navigate(`/automations/${automation.id}`)
+                        }
+                      >
+                        Abrir
+                        <ArrowRight size={14} />
+                      </Button>
+                    </div>
+                  );
+                })}
+              </div>
+            ) : (
+              <div className="flex flex-col items-center py-8 text-center">
+                <Workflow size={24} className="text-gray-200" />
+
+                <p className="sb6 mt-3 text-text">
+                  Nenhuma automação criada
+                </p>
+
+                <p className="r7 mt-1 text-gray-100">
+                  Crie sua primeira automação para começar.
+                </p>
+
+                <Button
+                  type="button"
+                  variant="secondary"
+                  size="sm"
+                  className="mt-4"
+                  onClick={() => navigate("/automations/new")}
+                >
+                  <Plus size={14} />
+                  Criar automação
+                </Button>
+              </div>
+            )}
+
+            {recentAutomations.length > 0 && (
+              <Button
+                type="button"
+                variant="secondary"
+                size="sm"
+                onClick={() => navigate("/automations")}
+              >
+                Ver todas as automações
+                <ArrowRight size={14} />
+              </Button>
+            )}
+          </section>
+
+          {/* STATUS DISTRIBUTION */}
+          <section className="space-y-5 rounded-lg border border-gray-700 p-4">
+            <div>
+              <h2 className="sb1 text-text">
+                Por status
+              </h2>
+
+              <p className="r6 mt-1 text-gray-100">
+                Distribuição dos fluxos.
+              </p>
+            </div>
+
+            {stats.total > 0 ? (
+              <>
+                <div className="flex h-2 w-full overflow-hidden rounded-full bg-gray-700">
+                  {statusData.map(({ status, count }) => (
+                    <div
+                      key={status}
+                      className={`${statusConfig[status].bar} transition-all duration-500`}
+                      style={{
+                        width: `${(count / stats.total) * 100}%`,
+                      }}
+                    />
+                  ))}
+                </div>
+
+                <div className="space-y-5">
+                  {statusData.map(({ status, count }) => {
+                    const config = statusConfig[status];
+                    const StatusIcon = config.icon;
+                    const percentage = Math.round(
+                      (count / stats.total) * 100,
+                    );
+
+                    return (
+                      <div key={status} className="space-y-2">
+                        <div className="flex items-center justify-between gap-2">
+                          <div className="flex items-center gap-2">
+                            <StatusIcon
+                              size={15}
+                              className={config.color}
+                            />
+
+                            <span className="r6 text-gray-100">
+                              {config.label}
+                            </span>
+                          </div>
+
+                          <span className="r6 tabular-nums text-text">
+                            {count}
+                            <span className="ml-1 text-gray-200">
+                              ({percentage}%)
+                            </span>
+                          </span>
+                        </div>
+
+                        <div className="h-1.5 overflow-hidden rounded-full bg-gray-700">
+                          <div
+                            className={`${config.bar} h-full rounded-full transition-all duration-500`}
+                            style={{ width: `${percentage}%` }}
+                          />
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </>
+            ) : (
+              <p className="r6 text-gray-200">
+                Os dados serão exibidos após a criação de automações.
+              </p>
+            )}
+
+            <div className="border-t border-gray-700 pt-4">
+              <p className="r7 text-gray-200">
+                Total de automações
+              </p>
+
+              <p className="sb3 mt-1 tabular-nums text-text">
+                {stats.total}
+              </p>
+            </div>
+          </section>
+        </div>
+      </div>
     </div>
   );
+
+  // #endregion
 }

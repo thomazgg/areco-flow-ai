@@ -32,7 +32,7 @@ export default function AIPrompt({
       {/* HEADER */}
       <div className="flex items-center gap-3">
         <div className="flex size-9 shrink-0 items-center justify-center rounded-lg border border-blue-400/20 bg-blue-400/10 text-blue-300">
-          <Bot size={17} />
+          <Bot size={18} />
         </div>
 
         <div className="min-w-0 space-y-0.5">

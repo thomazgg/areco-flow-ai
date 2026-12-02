@@ -7,7 +7,7 @@ export default function AIGuide() {
     <aside className="space-y-4 rounded-xl bg-gray-700 p-4 sm:p-5">
       <div className="flex items-center gap-2.5">
         <div className="flex size-8 shrink-0 items-center justify-center rounded-lg border border-blue-400/20 bg-blue-400/10">
-          <ShieldCheck size={16} className="text-blue-300" />
+          <ShieldCheck size={18} className="text-blue-300" />
         </div>
 
         <h2 className="sb7 text-text">

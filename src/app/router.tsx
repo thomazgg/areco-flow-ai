@@ -4,6 +4,7 @@ import { createBrowserRouter, Navigate } from "react-router-dom";
 
 import AppLayout from "@/app/AppLayout";
 
+import AutomationsPage from "@/pages/AutomationsPage";
 import CreateAutomationPage from "@/pages/CreateAutomationPage";
 import DashboardPage from "@/pages/DashboardPage";
 import EditAutomationPage from "@/pages/EditAutomationPage";
@@ -19,6 +20,10 @@ export const router = createBrowserRouter([
       {
         path: "/dashboard",
         element: <DashboardPage />,
+      },
+      {
+        path: "/automations",
+        element: <AutomationsPage />,
       },
       {
         path: "/automations/new",

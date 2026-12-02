@@ -337,7 +337,7 @@ export default function CreateAutomationPage() {
               </ol>
             </section>
 
-            <div className="flex items-start gap-2.5 rounded-lg border border-brand-400/15 bg-brand-400/[0.04] p-3.5">
+            <div className="flex items-start gap-2.5 rounded-lg border border-brand-400/15 bg-brand-400/4 p-3.5">
               <span className="mt-0.5 size-1.5 shrink-0 rounded-full bg-brand-400" />
 
               <p className="r7 leading-relaxed text-text">

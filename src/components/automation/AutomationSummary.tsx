@@ -50,7 +50,7 @@ export default function AutomationSummary({
             className="flex items-center justify-between gap-3"
           >
             <div className="flex items-center gap-2 text-gray-500">
-              <Icon size={16} />
+              <Icon size={18} />
 
               <span className="r6">{label}</span>
             </div>
@@ -81,9 +81,9 @@ export default function AutomationSummary({
       <div className="bg-gray-100 p-3">
         <div className="flex items-center gap-2">
           {canPublish ? (
-            <Check size={16} className="text-emerald-700" />
+            <Check size={18} className="text-emerald-700" />
           ) : (
-            <AlertTriangle size={16} className="text-amber-600" />
+            <AlertTriangle size={18} className="text-amber-600" />
           )}
 
           <span className="r6 font-medium text-base-text">
@@ -101,7 +101,7 @@ export default function AutomationSummary({
       </div>
 
       <div className="flex items-start gap-2 border-t border-gray-200 pt-4">
-        <ShieldCheck size={16} className="mt-0.5 shrink-0 text-gray-400" />
+        <ShieldCheck size={18} className="mt-0.5 shrink-0 text-gray-400" />
 
         <p className="r7 leading-relaxed text-gray-400">
           A publicação exige confirmação explícita e gera um registro de auditoria.

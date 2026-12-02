@@ -186,7 +186,7 @@ export default function NodeEditor({
                 onClick={() => onRemove(step.id)}
                 className="text-red-600 hover:bg-red-50"
               >
-                <Trash2 size={16} />
+                <Trash2 size={18} />
                 Remover etapa
               </Button>
             </div>

@@ -22,11 +22,15 @@ export default function Header({
   actions = [],
 }: HeaderProps) {
   return (
-    <header className="
-      flex flex-col gap-3 h-16 px-3
-      sm:flex-row sm:items-center sm:justify-between
-      border-b border-gray-700
-    ">
+    <header
+      className="
+        sticky top-16 z-30
+        flex h-16 flex-col gap-3 px-3
+        border-b border-gray-700
+        bg-base-background
+        sm:flex-row sm:items-center sm:justify-between
+      "
+    >
       <h1 className="m6 text-text">
         {title}
       </h1>
@@ -40,7 +44,7 @@ export default function Header({
               <Button
                 key={action.label}
                 type="button"
-                variant={action.variant ?? "primary"}
+                variant={action.variant ?? "secondary"}
                 size="sm"
                 disabled={action.disabled}
                 className="w-full rounded-lg sm:w-auto"

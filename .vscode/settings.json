@@ -1,0 +1,24 @@
+{
+  // Editor
+  "editor.formatOnSave": false,
+  "editor.tabSize": 2,
+  "editor.insertSpaces": true,
+  // ESLint
+  "editor.codeActionsOnSave": {
+    "source.fixAll.eslint": "explicit",
+    "source.organizeImports": "explicit"
+  },
+  // Files
+  "files.trimTrailingWhitespace": true,
+  "files.insertFinalNewline": true,
+  // TypeScript
+  "js/ts.preferences.importModuleSpecifier": "non-relative",
+  // Explorer - File Nesting
+  "explorer.fileNesting.enabled": true,
+  "explorer.fileNesting.expand": false,
+  "explorer.sortOrder": "foldersNestsFiles",
+  "explorer.fileNesting.patterns": {
+    "package.json": "package-lock.json, eslint.config.js, vite.config.ts, tsconfig.json, tsconfig.app.json, tsconfig.node.json",
+    "README.md": "CHANGELOG.md, LICENSE"
+  }
+}
