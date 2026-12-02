@@ -1,4 +1,4 @@
-// File: src/components/automation/WorkflowCanvas.tsx
+// File: src/components/automation/edit/WorkflowCanvas.tsx
 
 import { GitBranch, Plus, Workflow } from "lucide-react";
 
@@ -7,7 +7,7 @@ import WorkflowNode from "./WorkflowNode";
 import { Button } from "@/components/ui/Button";
 import { Chip } from "@/components/ui/Chip";
 
-import type { Automation, WorkflowStep } from "@/data/automations";
+import type { Automation } from "@/data/automations";
 
 interface WorkflowCanvasProps {
   automation: Automation;
@@ -25,45 +25,49 @@ export default function WorkflowCanvas({
   onAddCondition,
 }: WorkflowCanvasProps) {
   return (
-    <section className="space-y-5 border border-gray-200 bg-base-background p-5">
+    <section className="space-y-5 rounded-lg border border-gray-700 bg-base-background p-4 lg:p-5">
+      {/* HEADER */}
       <header className="flex flex-wrap items-center justify-between gap-3">
-        <div>
+        <div className="min-w-0">
           <div className="flex items-center gap-2">
-            <Workflow size={19} className="text-gray-500" />
+            <Workflow size={18} className="shrink-0 text-gray-100" />
 
-            <h2 className="sb5 text-base-text">
+            <h2 className="sb5 text-text">
               Fluxo de automação
             </h2>
           </div>
 
-          <p className="r7 mt-1 text-gray-500">
+          <p className="r7 mt-1 text-gray-100">
             Selecione uma etapa para editar suas configurações.
           </p>
         </div>
 
-        <Chip size="sm" className="r7 text-gray-500">
+        <Chip
+          size="sm"
+          className="border border-gray-700 bg-gray-800 px-3 r7 text-gray-100"
+        >
           {automation.steps.length} etapas
         </Chip>
       </header>
 
+      {/* WORKFLOW */}
       {automation.steps.length === 0 ? (
-        <div className="border border-dashed border-gray-300 p-8 text-center">
-          <Workflow
-            size={24}
-            className="mx-auto mb-3 text-gray-400"
-          />
+        <div className="flex flex-col items-center justify-center rounded-lg border border-dashed border-gray-600 px-4 py-10 text-center">
+          <div className="mb-3 flex size-11 items-center justify-center rounded-lg border border-gray-700 bg-gray-800">
+            <Workflow size={20} className="text-gray-100" />
+          </div>
 
-          <p className="sb6 text-base-text">
+          <h3 className="sb6 text-text">
             Nenhuma etapa disponível
-          </p>
+          </h3>
 
-          <p className="r7 mt-1 text-gray-500">
-            Adicione uma etapa para começar.
+          <p className="r7 mt-1 text-gray-100">
+            Adicione uma condição ou ação para começar.
           </p>
         </div>
       ) : (
         <div className="space-y-3">
-          {automation.steps.map((step: WorkflowStep, index) => (
+          {automation.steps.map((step, index) => (
             <div key={step.id}>
               <WorkflowNode
                 step={step}
@@ -73,34 +77,35 @@ export default function WorkflowCanvas({
               />
 
               {index < automation.steps.length - 1 && (
-                <div className="ml-8.75 h-4 w-px bg-gray-200" />
+                <div className="ml-8.75 h-4 w-px bg-gray-700" />
               )}
             </div>
           ))}
         </div>
       )}
 
-      <div className="flex flex-wrap gap-2 border-t border-gray-200 pt-5">
+      {/* ACTIONS */}
+      <footer className="flex flex-wrap gap-2 border-t border-gray-700 pt-4">
         <Button
           type="button"
           size="sm"
-          variant="outline"
+          variant="glass"
           onClick={onAddCondition}
         >
-          <GitBranch size={18} />
+          <GitBranch size={15} />
           Adicionar condição
         </Button>
 
         <Button
           type="button"
           size="sm"
-          variant="outline"
+          variant="glass"
           onClick={onAddAction}
         >
-          <Plus size={18} />
+          <Plus size={15} />
           Adicionar ação
         </Button>
-      </div>
+      </footer>
     </section>
   );
 }

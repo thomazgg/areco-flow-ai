@@ -1,13 +1,13 @@
-// File: src/components/automation/NodeEditor.tsx
+// File: src/components/automation/edit/NodeEditor.tsx
 
 import { Trash2 } from "lucide-react";
 
 import { Button } from "@/components/ui/Button";
-
 import type { WorkflowStep } from "@/data/automations";
 
 import { stepTypeConfig } from "./WorkflowNode";
 
+// #region CONSTANTS
 const allowedFields = [
   "pedido.valor",
   "pedido.status",
@@ -29,51 +29,59 @@ const allowedActions = [
     label: "Atualizar campo permitido",
   },
 ];
+// #endregion CONSTANTS
 
+// #region TYPES
 interface NodeEditorProps {
   step: WorkflowStep | undefined;
   onUpdate: (id: string, changes: Partial<WorkflowStep>) => void;
   onRemove: (id: string) => void;
 }
+// #endregion TYPES
 
 export default function NodeEditor({
   step,
   onUpdate,
   onRemove,
 }: NodeEditorProps) {
+  const fieldClassName =
+    "w-full rounded-lg border border-gray-700 bg-gray-800 px-3 py-3 r6 text-text outline-none transition-colors hover:border-gray-500 focus:border-brand-400 focus:ring-2 focus:ring-brand-400/10";
+
+  const labelClassName = "r6 font-medium text-gray-100";
+
   return (
-    <section className="space-y-5 border border-gray-200 bg-base-background p-5">
+    <section className="space-y-5 rounded-lg border border-gray-700 bg-base-background p-5">
       <header>
-        <h2 className="sb5 text-base-text">
+        <h2 className="sb5 text-text">
           Editar etapa
         </h2>
 
-        <p className="r7 mt-1 text-gray-500">
+        <p className="r7 mt-1 text-gray-100">
           Configure os parâmetros da etapa selecionada.
         </p>
       </header>
 
       {!step ? (
-        <div className="border border-dashed border-gray-200 p-6 text-center">
-          <p className="r6 text-gray-500">
+        <div className="rounded-lg border border-dashed border-gray-600 bg-gray-800/30 p-6 text-center">
+          <p className="r6 text-gray-100">
             Selecione uma etapa do fluxo para editar.
           </p>
         </div>
       ) : (
         <div className="space-y-5">
           <div>
-            <span className="r7 font-medium uppercase tracking-wider text-gray-400">
+            <span className="r7 font-medium uppercase tracking-wider text-gray-200">
               {stepTypeConfig[step.type].label}
             </span>
 
-            <h3 className="sb5 mt-1 text-base-text">
+            <h3 className="sb5 mt-1 text-text">
               {step.title}
             </h3>
           </div>
 
           {step.type === "trigger" && (
-            <div className="bg-gray-100 p-3">
-              <p className="r6 leading-relaxed text-gray-600">
+            <div className="rounded-lg border border-brand-400/20 bg-brand-400/5 p-3">
+              <p className="r6 leading-relaxed text-gray-100">
                 {step.description}
               </p>
             </div>
@@ -82,18 +90,19 @@ export default function NodeEditor({
           {step.type === "condition" && (
             <>
               <div className="space-y-2">
-                <label className="r6 font-medium text-gray-700">
+                <label htmlFor="condition-field" className={labelClassName}>
                   Campo
                 </label>
 
                 <select
+                  id="condition-field"
                   value={step.field ?? ""}
                   onChange={(event) =>
                     onUpdate(step.id, {
                       field: event.target.value,
                     })
                   }
-                  className="w-full border border-gray-200 bg-base-background px-3 py-3 r6 text-base-text outline-none focus:border-brand-500"
+                  className={fieldClassName}
                 >
                   <option value="">Selecione um campo</option>
 
@@ -106,18 +115,19 @@ export default function NodeEditor({
               </div>
 
               <div className="space-y-2">
-                <label className="r6 font-medium text-gray-700">
+                <label htmlFor="condition-operator" className={labelClassName}>
                   Operador
                 </label>
 
                 <select
+                  id="condition-operator"
                   value={step.operator ?? "greater_than"}
                   onChange={(event) =>
                     onUpdate(step.id, {
                       operator: event.target.value,
                     })
                   }
-                  className="w-full border border-gray-200 bg-base-background px-3 py-3 r6 text-base-text outline-none focus:border-brand-500"
+                  className={fieldClassName}
                 >
                   <option value="greater_than">Maior que</option>
                   <option value="less_than">Menor que</option>
@@ -126,11 +136,12 @@ export default function NodeEditor({
               </div>
 
               <div className="space-y-2">
-                <label className="r6 font-medium text-gray-700">
+                <label htmlFor="condition-value" className={labelClassName}>
                   Valor
                 </label>
 
                 <input
+                  id="condition-value"
                   type="text"
                   value={step.value ?? ""}
                   onChange={(event) =>
@@ -139,7 +150,7 @@ export default function NodeEditor({
                     })
                   }
                   placeholder="Ex.: 5000"
-                  className="w-full border border-gray-200 bg-base-background px-3 py-3 r6 text-base-text outline-none placeholder:text-gray-400 focus:border-brand-500"
+                  className={`${fieldClassName} placeholder:text-gray-400`}
                 />
               </div>
             </>
@@ -147,11 +158,12 @@ export default function NodeEditor({
 
           {step.type === "action" && (
             <div className="space-y-2">
-              <label className="r6 font-medium text-gray-700">
+              <label htmlFor="step-action" className={labelClassName}>
                 Ação disponível
               </label>
 
               <select
+                id="step-action"
                 value={step.action ?? ""}
                 onChange={(event) => {
                   const action = allowedActions.find(
@@ -164,7 +176,7 @@ export default function NodeEditor({
                     description: action?.label ?? "",
                   });
                 }}
-                className="w-full border border-gray-200 bg-base-background px-3 py-3 r6 text-base-text outline-none focus:border-brand-500"
+                className={fieldClassName}
               >
                 <option value="">Selecione uma ação</option>
 
@@ -178,15 +190,15 @@ export default function NodeEditor({
           )}
 
           {step.type !== "trigger" && (
-            <div className="border-t border-gray-200 pt-4">
+            <div className="border-t border-gray-700 pt-4">
               <Button
                 type="button"
                 size="sm"
-                variant="ghost"
+                variant="glass"
                 onClick={() => onRemove(step.id)}
-                className="text-red-600 hover:bg-red-50"
+                className="text-red-400 hover:border-red-400/30 hover:bg-red-400/10 hover:text-red-300"
               >
-                <Trash2 size={18} />
+                <Trash2 size={16} />
                 Remover etapa
               </Button>
             </div>

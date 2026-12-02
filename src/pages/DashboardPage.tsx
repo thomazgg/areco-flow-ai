@@ -1,4 +1,3 @@
-
 /* File: src/pages/DashboardPage.tsx */
 
 import {
@@ -12,6 +11,7 @@ import {
 import { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
+import DonutChart from "@/components/layout/DonutChart";
 import Header from "@/components/layout/Header";
 import { Button } from "@/components/ui/Button";
 
@@ -28,6 +28,7 @@ import {
 const statusConfig: Record<
   AutomationStatus,
   {
+    chartColor: string;
     label: string;
     color: string;
     bar: string;
@@ -38,18 +39,21 @@ const statusConfig: Record<
     label: "Ativa",
     color: "text-emerald-400",
     bar: "bg-emerald-400",
+    chartColor: "#34D399",
     icon: CirclePlay,
   },
   paused: {
     label: "Pausada",
     color: "text-amber-400",
     bar: "bg-amber-400",
+    chartColor: "#FBBF24",
     icon: CirclePause,
   },
   draft: {
     label: "Rascunho",
     color: "text-gray-200",
     bar: "bg-gray-400",
+    chartColor: "#909090",
     icon: Clock3,
   },
 };
@@ -148,10 +152,6 @@ export default function DashboardPage() {
             <p className="sb3 mt-3 tabular-nums text-text">
               {stats.total}
             </p>
-
-            <p className="r7 mt-1 text-gray-200">
-              Fluxos cadastrados
-            </p>
           </article>
 
           <article className="rounded-lg border border-gray-700 p-4">
@@ -164,10 +164,6 @@ export default function DashboardPage() {
 
             <p className="sb3 mt-3 tabular-nums text-text">
               {stats.active}
-            </p>
-
-            <p className="r7 mt-1 text-gray-200">
-              Fluxos habilitados
             </p>
           </article>
 
@@ -184,27 +180,17 @@ export default function DashboardPage() {
                 ? formatDateTime(lastUpdated.updatedAt)
                 : "—"}
             </p>
-
-            <p className="r7 mt-1 truncate text-gray-200">
-              {lastUpdated?.name ?? "Nenhuma atividade registrada"}
-            </p>
           </article>
         </section>
 
         {/* MAIN CONTENT */}
         <div className="grid grid-cols-1 gap-3 lg:grid-cols-3">
           {/* RECENT AUTOMATIONS */}
-          <section className="space-y-4 rounded-lg border border-gray-700 p-4 lg:col-span-2">
-            <div className="flex items-start justify-between gap-3">
-              <div>
-                <h2 className="sb1 text-text">
-                  Atividade recente
-                </h2>
-
-                <p className="r6 mt-1 text-gray-100">
-                  Últimas automações criadas.
-                </p>
-              </div>
+          <section className="space-y-1 rounded-lg border border-gray-700 p-4 lg:col-span-2">
+            <div className="flex items-start justify-between">
+              <h2 className="sb1 text-text">
+                Atividade recente
+              </h2>
 
               <span className="r7 whitespace-nowrap text-gray-200">
                 {recentAutomations.length} de {stats.total}
@@ -241,7 +227,9 @@ export default function DashboardPage() {
                               Criada em {formatDate(automation.createdAt)}
                             </span>
 
-                            <span className={`r7 flex items-center gap-1.5 ${status.color}`}>
+                            <span
+                              className={`r7 flex items-center gap-1.5 ${status.color}`}
+                            >
                               <StatusIcon size={12} />
                               {status.label}
                             </span>
@@ -251,7 +239,7 @@ export default function DashboardPage() {
 
                       <Button
                         type="button"
-                        variant="secondary"
+                        variant="glass"
                         size="sm"
                         className="shrink-0"
                         onClick={() =>
@@ -279,7 +267,7 @@ export default function DashboardPage() {
 
                 <Button
                   type="button"
-                  variant="secondary"
+                  variant="glass"
                   size="sm"
                   className="mt-4"
                   onClick={() => navigate("/automations/new")}
@@ -293,7 +281,7 @@ export default function DashboardPage() {
             {recentAutomations.length > 0 && (
               <Button
                 type="button"
-                variant="secondary"
+                variant="glass"
                 size="sm"
                 onClick={() => navigate("/automations")}
               >
@@ -305,86 +293,26 @@ export default function DashboardPage() {
 
           {/* STATUS DISTRIBUTION */}
           <section className="space-y-5 rounded-lg border border-gray-700 p-4">
-            <div>
+            <div className="flex items-center justify-between gap-3">
               <h2 className="sb1 text-text">
                 Por status
               </h2>
-
-              <p className="r6 mt-1 text-gray-100">
-                Distribuição dos fluxos.
-              </p>
             </div>
 
             {stats.total > 0 ? (
-              <>
-                <div className="flex h-2 w-full overflow-hidden rounded-full bg-gray-700">
-                  {statusData.map(({ status, count }) => (
-                    <div
-                      key={status}
-                      className={`${statusConfig[status].bar} transition-all duration-500`}
-                      style={{
-                        width: `${(count / stats.total) * 100}%`,
-                      }}
-                    />
-                  ))}
-                </div>
-
-                <div className="space-y-5">
-                  {statusData.map(({ status, count }) => {
-                    const config = statusConfig[status];
-                    const StatusIcon = config.icon;
-                    const percentage = Math.round(
-                      (count / stats.total) * 100,
-                    );
-
-                    return (
-                      <div key={status} className="space-y-2">
-                        <div className="flex items-center justify-between gap-2">
-                          <div className="flex items-center gap-2">
-                            <StatusIcon
-                              size={15}
-                              className={config.color}
-                            />
-
-                            <span className="r6 text-gray-100">
-                              {config.label}
-                            </span>
-                          </div>
-
-                          <span className="r6 tabular-nums text-text">
-                            {count}
-                            <span className="ml-1 text-gray-200">
-                              ({percentage}%)
-                            </span>
-                          </span>
-                        </div>
-
-                        <div className="h-1.5 overflow-hidden rounded-full bg-gray-700">
-                          <div
-                            className={`${config.bar} h-full rounded-full transition-all duration-500`}
-                            style={{ width: `${percentage}%` }}
-                          />
-                        </div>
-                      </div>
-                    );
-                  })}
-                </div>
-              </>
+              <DonutChart
+                total={stats.total}
+                data={statusData.map(({ status, count }) => ({
+                  label: statusConfig[status].label,
+                  value: count,
+                  color: statusConfig[status].chartColor,
+                }))}
+              />
             ) : (
-              <p className="r6 text-gray-200">
+              <p className="r6 py-8 text-center text-gray-200">
                 Os dados serão exibidos após a criação de automações.
               </p>
             )}
-
-            <div className="border-t border-gray-700 pt-4">
-              <p className="r7 text-gray-200">
-                Total de automações
-              </p>
-
-              <p className="sb3 mt-1 tabular-nums text-text">
-                {stats.total}
-              </p>
-            </div>
           </section>
         </div>
       </div>
