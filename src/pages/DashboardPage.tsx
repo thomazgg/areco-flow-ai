@@ -1,4 +1,4 @@
-/* File: src/pages/DashboardPage.tsx */
+// File: src/pages/DashboardPage.tsx
 
 import {
   ArrowRight,
