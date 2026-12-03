@@ -3,7 +3,7 @@
 **Automação empresarial assistida por IA, com revisão humana, validação e controle de permissões.**
 
 [GitHub](https://github.com/thomazgg/areco-flow-ai)
-[Youtube](link)
+[Youtube](https://youtu.be/Wii0Il1gl1g)
 
 Protótipo desenvolvido para o desafio de Front-end Design Engineer da Areco. A proposta é transformar descrições em linguagem natural em fluxos visuais de automação, permitindo que pessoas revisem, editem e autorizem sua publicação.
 
